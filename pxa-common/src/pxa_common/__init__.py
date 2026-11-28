@@ -35,7 +35,7 @@ from .messages import load_message_files, msg, register_messages
 from .middleware import RequestLoggingMiddleware
 from .response import ApiResponse
 
-__version__ = "0.1.1"
+__version__ = "0.133.0"
 
 __all__ = [
     "ApiResponse",
