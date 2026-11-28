@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pxa-common"
+version = "0.133.0"
+description = "PXA 공통 기반 (로깅/예외·에러코드/설정관리/표준 응답포맷/메시지)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Platform Team" }]
+dependencies = [
+    "fastapi==0.133.0",             # pxa-common 버전 = 지원하는 fastapi 버전
+    "pydantic>=2.7",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+# PEP 네이밍 점검은 pxa-extend 로 분리되어 있다.
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pxa_common = ["messages/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pxa-framework"
+version = "0.2.0"
+description = "FastAPI 기반 주니어 개발자용 공통 프레임워크 (인증/로깅/예외/DB/메시지/에이전트연계/배치 내재화)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "Platform Team" }]
+dependencies = [
+    "fastapi==0.128.*",
+    "uvicorn[standard]>=0.30",
+    "SQLAlchemy>=2.0,<2.1",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "redis>=5.0",
+    "psycopg[binary]>=3.1",       # PostgreSQL 드라이버 (기본)
+    "PyYAML>=6.0",
+    "httpx>=0.27",                # 에이전트 REST 호출(agent_call)에 사용
+]
+
+[project.optional-dependencies]
+mariadb = ["PyMySQL>=1.1"]        # MariaDB/MySQL 로 전환 시 설치
+mssql = ["pyodbc>=5.0"]           # MS SQL Server(ODBC) 로 전환 시 설치
+s3 = ["boto3>=1.34"]              # 배치 S3/MinIO 스토리지 사용 시 설치
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",                # FastAPI TestClient 의존
+    "flake8>=7.0",
+    "pep8-naming>=0.13",          # PEP8 네이밍 규칙 강제
+    "fakeredis>=2.21",            # 테스트용 인메모리 Redis
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+# SQL/메시지 리소스가 패키지(wheel)에 포함되도록 한다
+pxa = ["db/sql/**/*.sql", "messages/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

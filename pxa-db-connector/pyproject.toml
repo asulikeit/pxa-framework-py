@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pxa-db-connector"
+version = "0.2.0"
+description = "PXA DB 커넥터 (ODBC 기본/Tibero/커넥션풀/트랜잭션/ORM/SQL 혼용) — 단독 사용 가능"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Platform Team" }]
+# 다른 pxa 패키지에 의존하지 않는다 (단독 사용 가능)
+dependencies = [
+    "SQLAlchemy>=2.0,<2.1",
+]
+
+[project.optional-dependencies]
+odbc = ["pyodbc>=5.0"]                    # ODBC 연결 (기본 connector)
+tibero = ["pyodbc>=5.0"]                  # Tibero (ODBC DSN 접속)
+mariadb = ["PyMySQL>=1.1"]                # connector="native" 로 쓸 때
+postgresql = ["psycopg[binary]>=3.1"]     # PostgreSQL 은 native 만 지원
+common = ["pxa-common>=0.1.1", "fastapi==0.128.*"]   # 통합 어댑터 사용 시
+dev = [
+    "pytest>=8.0",
+    "pyodbc>=5.0",
+    "PyMySQL>=1.1",
+    "pxa-common>=0.1.1",       # 통합 어댑터 테스트용
+    "fastapi==0.128.*",
+    "httpx>=0.27",             # FastAPI TestClient 의존
+]
+
+# create_engine("tibero+pyodbc://...") 를 패키지 설치만으로 쓸 수 있게 등록한다
+[project.entry-points."sqlalchemy.dialects"]
+"tibero.pyodbc" = "pxa_db_connector.dialects.tibero:TiberoDialect_pyodbc"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pxa_db_connector = ["sql/**/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pxa-extend"
+version = "0.1.0"
+description = "PXA 확장 (PEP 네이밍 규칙 점검·강제) — 단독 사용 가능"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Platform Team" }]
+# 다른 pxa 패키지에 의존하지 않는다. 코어는 표준 라이브러리만 사용한다.
+dependencies = []
+
+[project.optional-dependencies]
+lint = ["flake8>=7.0", "pep8-naming>=0.13"]   # pxa-lint 사용 시
+dev = [
+    "pytest>=8.0",
+    "flake8>=7.0",
+    "pep8-naming>=0.13",
+]
+
+[project.scripts]
+pxa-lint = "pxa_extend.lint:main"             # flake8 + pep8-naming
+pxa-naming = "pxa_extend.lint:naming_main"    # 표준 라이브러리만 사용
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pxa_extend = ["resources/*.ini"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

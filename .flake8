@@ -1,0 +1,14 @@
+# PEP8 / PEP8-naming 규칙 강제 설정 (요구사항 16)
+# flake8 + pep8-naming(N8xx) 플러그인을 사용한다.
+# 실행:  flake8 src tests
+[flake8]
+max-line-length = 100
+extend-select = N      # pep8-naming 규칙(N801~N818) 활성화
+exclude =
+    .git,
+    __pycache__,
+    build,
+    dist,
+    .venv,
+# E203/W503 은 black 등과 충돌하므로 무시
+extend-ignore = E203, W503

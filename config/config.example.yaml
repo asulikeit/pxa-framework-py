@@ -1,0 +1,80 @@
+# =====================================================================
+# pxa-framework 환경설정 예시
+#
+# 이 파일을 config/config.yaml 로 복사해 실제 값으로 채워 쓴다.
+# config/config.yaml 은 접속정보가 들어가므로 git 에 커밋하지 않는다(.gitignore).
+#
+# 접속정보/경로 등 환경값은 코드가 아닌 이 파일에서 관리한다.
+# 이 파일을 읽는 주체는 pxa-common 이며(load_raw / load_section),
+# pxa-auth·pxa-db-connector 는 설정 파일을 직접 읽지 않는다.
+# 애플리케이션이 섹션을 읽어 AuthSettings / DbSettings 에 넣어준다.
+#
+#   PXA_CONFIG=/path/config.yaml   로 파일 위치를 바꾼다
+#   PXA_DB__HOST=db.internal       처럼 개별 값을 환경변수로 덮어쓴다
+# =====================================================================
+
+app:
+  name: "junior-api-server"
+  debug: false
+
+# --- 로그 저장 위치 (pxa-common) — 디렉토리를 여기서 바꾼다 ---
+logging:
+  dir: "./logs"
+  level: "INFO"
+  filename: "app.log"
+  rotate_when: "midnight"      # 자정마다 로그 회전
+  backup_count: 14             # 14일치 보관
+
+# --- 업무 DB (pxa-db-connector) — ODBC 가 기본 연결 방식 ---
+db:
+  dialect: "mariadb"           # mariadb | mysql | mssql | postgresql | sqlite
+  connector: "odbc"            # odbc(기본) | native
+  host: "localhost"
+  port: 3306                   # postgresql 5432 / mssql 1433
+  user: "app"
+  password: "CHANGE_ME"
+  database: "appdb"
+  pool_size: 10                # 커넥션 풀 (주니어는 몰라도 됨)
+  max_overflow: 5
+  pool_timeout: 30
+  pool_recycle: 1800
+  echo: false
+  # ODBC 드라이버는 dialect 기본값이 쓰이며, 필요하면 여기서 바꾼다
+  # odbc_driver: "MariaDB ODBC 3.2 Driver"
+  odbc_params:
+    charset: "utf8mb4"
+  # 애플리케이션 .sql 디렉토리 — query()/execute() 가 파일명으로 검색
+  sql_dirs: []                 # 예: ["./sql"]
+
+# --- 인증 세션 (pxa-auth) — Redis 는 프레임워크가 숨긴다 ---
+auth:
+  cookie_name: "PXA_SESSION"
+  cookie_secure: true          # 운영(HTTPS)에서는 true
+  cookie_samesite: "lax"
+  cookie_domain: null
+  cookie_path: "/"
+  session_ttl_seconds: 3600    # 토큰 유효시간 (Redis TTL)
+  token_bytes: 32              # opaque token 바이트 수
+  key_prefix: "pxa:session:"
+  redis_host: "localhost"
+  redis_port: 6379
+  redis_db: 0
+  redis_password: "CHANGE_ME"
+
+# --- 사용자 DB (pxa-auth) — dialect 만 바꾸면 DB 가 교체된다 ---
+user_db:
+  dialect: "postgresql"        # 기본. mariadb | mysql | mssql 로 교체 가능
+  connector: "native"          # native | odbc
+  host: "localhost"
+  port: 5432
+  user: "app"
+  password: "CHANGE_ME"
+  database: "appdb"
+  table: "pxa_user"
+  username_column: "username"
+  password_column: "password_hash"
+  active_column: "is_active"
+
+# --- 메시지 카탈로그 (pxa-common) — 기본 메시지는 자동 로드됨 ---
+messages:
+  files: []                    # 추가로 로드할 애플리케이션 메시지 YAML 경로 목록

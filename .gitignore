@@ -1,0 +1,33 @@
+# ---- 가상환경 (하위 프로젝트 포함) ----
+venv/
+.venv/
+
+# ---- 빌드/배포 산출물 ----
+dist/
+build/
+*.egg-info/
+*.tar.gz
+*.whl
+
+# ---- 파이썬 캐시 ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- 런타임 산출물 ----
+logs/
+*.log
+*.db
+
+# ---- 접속정보가 담긴 실제 설정 (예시는 config.example.yaml 로 커밋) ----
+config/config.yaml
+.env
+.env.*
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

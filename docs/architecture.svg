@@ -1,0 +1,164 @@
+<svg viewBox="0 0 980 910" xmlns="http://www.w3.org/2000/svg" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#546e7a"/>
+    </marker>
+  </defs>
+  <style>
+    .title{font-size:20px;font-weight:bold;fill:#263238}
+    .sub{font-size:12px;fill:#607d8b}
+    .box-t{font-size:13px;font-weight:bold;fill:#263238}
+    .box-s{font-size:11px;fill:#455a64}
+    .lbl{font-size:11px;fill:#546e7a}
+    .cont{fill:#eceff1;stroke:#90a4ae;stroke-width:1.5;rx:8}
+    .bar{fill:#e3f2fd;stroke:#64b5f6;rx:6}
+    .mod{fill:#ffffff;stroke:#b0bec5;rx:6}
+    .svc{fill:#e8f5e9;stroke:#81c784;rx:6}
+    .jun{fill:#fff8e1;stroke:#ffb300;stroke-width:2;rx:6}
+    .ext{fill:#fce4ec;stroke:#f06292;rx:6}
+    .line{stroke:#546e7a;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#546e7a;stroke-width:1.6;fill:none;stroke-dasharray:5 4;marker-end:url(#arrow)}
+  </style>
+
+  <text x="20" y="28" class="title">pxa-framework-be 구성도</text>
+  <text x="330" y="28" class="sub">Python 3.13 · FastAPI 0.128 · v0.2.0 · 포트 8090 (config: app.port)</text>
+
+  <!-- 클라이언트 -->
+  <rect x="290" y="44" width="400" height="48" class="ext"/>
+  <text x="490" y="64" text-anchor="middle" class="box-t">pxa-framework-fe (React 18 클라이언트)</text>
+  <text x="490" y="82" text-anchor="middle" class="box-s">HTTP/JSON :8090 · HttpOnly 쿠키(PXA_SESSION) · SSE</text>
+  <path d="M490,92 L490,118" class="line"/>
+  <text x="505" y="110" class="lbl">모든 응답 HTTP 200 + 표준 envelope {success, code, message, result}</text>
+
+  <!-- FastAPI 앱 컨테이너 -->
+  <rect x="20" y="120" width="940" height="562" class="cont"/>
+  <text x="36" y="144" class="box-t">FastAPI Application — create_app() 공통기능 내장 팩토리 (src/pxa/app.py)</text>
+
+  <!-- 미들웨어 / 예외 핸들러 -->
+  <rect x="40" y="156" width="900" height="42" class="bar"/>
+  <text x="52" y="182" class="box-s"><tspan font-weight="bold">RequestLoggingMiddleware</tspan> — request-id 부여 · 접근로그 · 처리시간 · X-Request-Id (middleware.py)</text>
+  <rect x="40" y="206" width="900" height="42" class="bar"/>
+  <text x="52" y="232" class="box-s"><tspan font-weight="bold">공통 예외 핸들러</tspan> — AppError · RequestValidationError · Exception → ApiResponse.fail 자동 변환, HTTP 200 고정 (exceptions.py)</text>
+
+  <!-- 라우터 계층 -->
+  <text x="40" y="272" class="lbl">라우터 계층</text>
+  <rect x="40" y="280" width="120" height="96" class="mod"/>
+  <text x="100" y="302" text-anchor="middle" class="box-t">/health</text>
+  <text x="100" y="320" text-anchor="middle" class="box-s">헬스체크</text>
+
+  <rect x="170" y="280" width="220" height="96" class="mod"/>
+  <text x="280" y="302" text-anchor="middle" class="box-t">/auth 라우터 (기본 제공)</text>
+  <text x="280" y="320" text-anchor="middle" class="box-s">login · logout · me</text>
+  <text x="280" y="336" text-anchor="middle" class="box-s">Opaque Token 발급, Set-Cookie</text>
+  <text x="280" y="352" text-anchor="middle" class="box-s">(auth/router.py)</text>
+
+  <rect x="400" y="280" width="260" height="96" class="mod"/>
+  <text x="530" y="302" text-anchor="middle" class="box-t">/agent 라우터 (기본 제공)</text>
+  <text x="530" y="320" text-anchor="middle" class="box-s">GET /events (SSE 스트림)</text>
+  <text x="530" y="336" text-anchor="middle" class="box-s">POST /publish · /request · /tasks</text>
+  <text x="530" y="352" text-anchor="middle" class="box-s">인증 적용 (agent/router.py)</text>
+
+  <rect x="670" y="280" width="270" height="96" class="jun"/>
+  <text x="805" y="302" text-anchor="middle" class="box-t">도메인 라우터 ★ 주니어 작성 영역</text>
+  <text x="805" y="320" text-anchor="middle" class="box-s">비즈니스 로직만 작성</text>
+  <text x="805" y="336" text-anchor="middle" class="box-s">ApiResponse.ok(result, msg("key"))</text>
+  <text x="805" y="352" text-anchor="middle" class="box-s">raise NotFoundError → pxa-20004</text>
+
+  <!-- 공통 모듈 -->
+  <rect x="40" y="392" width="900" height="128" class="mod" fill="#f5f5f5"/>
+  <text x="52" y="412" class="box-t">공통 모듈 (횡단 관심사)</text>
+  <rect x="52" y="422" width="212" height="40" class="mod"/>
+  <text x="158" y="438" text-anchor="middle" class="box-s" font-weight="bold">fastapi.py 파사드</text>
+  <text x="158" y="453" text-anchor="middle" class="box-s">FastAPI/pydantic 비노출</text>
+  <rect x="274" y="422" width="212" height="40" class="mod"/>
+  <text x="380" y="438" text-anchor="middle" class="box-s" font-weight="bold">response.py ApiResponse</text>
+  <text x="380" y="453" text-anchor="middle" class="box-s">표준 응답 envelope</text>
+  <rect x="496" y="422" width="212" height="40" class="mod"/>
+  <text x="602" y="438" text-anchor="middle" class="box-s" font-weight="bold">codes.py AppCode</text>
+  <text x="602" y="453" text-anchor="middle" class="box-s">pxa-1xxxx 정상 / pxa-2xxxx 오류</text>
+  <rect x="718" y="422" width="212" height="40" class="mod"/>
+  <text x="824" y="438" text-anchor="middle" class="box-s" font-weight="bold">exceptions.py 예외처리</text>
+  <text x="824" y="453" text-anchor="middle" class="box-s">NotFound·Validation·Agent 등</text>
+  <rect x="52" y="470" width="212" height="40" class="mod"/>
+  <text x="158" y="486" text-anchor="middle" class="box-s" font-weight="bold">messages/ 메시지처리</text>
+  <text x="158" y="501" text-anchor="middle" class="box-s">카탈로그 default.yaml · msg()</text>
+  <rect x="274" y="470" width="212" height="40" class="mod"/>
+  <text x="380" y="486" text-anchor="middle" class="box-s" font-weight="bold">logging_conf.py 로그처리</text>
+  <text x="380" y="501" text-anchor="middle" class="box-s">파일 자정회전 + 콘솔, dir 설정</text>
+  <rect x="496" y="470" width="212" height="40" class="mod"/>
+  <text x="602" y="486" text-anchor="middle" class="box-s" font-weight="bold">config.py 설정</text>
+  <text x="602" y="501" text-anchor="middle" class="box-s">config.yaml + PXA_* 환경변수</text>
+  <rect x="718" y="470" width="212" height="40" class="mod"/>
+  <text x="824" y="486" text-anchor="middle" class="box-s" font-weight="bold">auth/security.py</text>
+  <text x="824" y="501" text-anchor="middle" class="box-s">PBKDF2 해시/검증</text>
+
+  <!-- 서비스 계층 (4단) -->
+  <text x="40" y="546" class="lbl">서비스 계층 (인프라 은닉)</text>
+  <rect x="40" y="554" width="212" height="112" class="svc"/>
+  <text x="146" y="574" text-anchor="middle" class="box-t">auth/ 인증처리</text>
+  <text x="146" y="592" text-anchor="middle" class="box-s">session_store — Opaque Token·TTL</text>
+  <text x="146" y="608" text-anchor="middle" class="box-s">dependencies — current_user</text>
+  <text x="146" y="624" text-anchor="middle" class="box-s">HttpOnly 쿠키 · sliding 만료</text>
+
+  <rect x="266" y="554" width="218" height="112" class="svc"/>
+  <text x="375" y="574" text-anchor="middle" class="box-t">agent/ Agent 연계</text>
+  <text x="375" y="592" text-anchor="middle" class="box-s">broker — pub/sub · 작업큐</text>
+  <text x="375" y="608" text-anchor="middle" class="box-s">request/reply (타임아웃 20009)</text>
+  <text x="375" y="624" text-anchor="middle" class="box-s">client — agent_call() HTTP</text>
+  <text x="375" y="640" text-anchor="middle" class="box-s">Redis 완전 은닉</text>
+
+  <rect x="498" y="554" width="218" height="112" class="svc"/>
+  <text x="607" y="574" text-anchor="middle" class="box-t">batch/ 배치 (자동)</text>
+  <text x="607" y="592" text-anchor="middle" class="box-s">scheduler — poll_interval 주기 실행</text>
+  <text x="607" y="608" text-anchor="middle" class="box-s">신규 파일 판별 (key/etag 이력)</text>
+  <text x="607" y="624" text-anchor="middle" class="box-s">csv·json·jsonl → 테이블 INSERT</text>
+  <text x="607" y="640" text-anchor="middle" class="box-s">이력: pxa_batch_file_log · 무검증 적재</text>
+
+  <rect x="730" y="554" width="210" height="112" class="svc"/>
+  <text x="835" y="574" text-anchor="middle" class="box-t">db/ 데이터 접근</text>
+  <text x="835" y="592" text-anchor="middle" class="box-s">engine — 풀 · session_scope 트랜잭션</text>
+  <text x="835" y="608" text-anchor="middle" class="box-s">repository — ORM CRUD · is_valid()</text>
+  <text x="835" y="624" text-anchor="middle" class="box-s">sql_loader — .sql 분리 실행</text>
+  <text x="835" y="640" text-anchor="middle" class="box-s">models/ — Base + __required__</text>
+
+  <!-- 외부 시스템 -->
+  <path d="M146,666 L146,728" class="line"/>
+  <path d="M330,666 L230,728" class="line"/>
+  <path d="M420,666 L420,728" class="line"/>
+  <path d="M607,666 L618,728" class="dash"/>
+  <text x="510" y="700" class="lbl">주기 폴링(신규 파일)</text>
+  <path d="M700,650 L790,728" class="line"/>
+  <text x="700" y="688" class="lbl">적재(INSERT)</text>
+  <path d="M860,666 L860,728" class="line"/>
+
+  <rect x="40" y="730" width="250" height="76" class="ext"/>
+  <text x="165" y="754" text-anchor="middle" class="box-t">Redis</text>
+  <text x="165" y="772" text-anchor="middle" class="box-s">세션 저장소 (pxa:session:*)</text>
+  <text x="165" y="788" text-anchor="middle" class="box-s">agent 채널·작업큐 (pxa:agent:*)</text>
+
+  <rect x="305" y="730" width="205" height="76" class="ext"/>
+  <text x="407" y="754" text-anchor="middle" class="box-t">외부 업무 에이전트</text>
+  <text x="407" y="772" text-anchor="middle" class="box-s">REST (envelope 자동 해석)</text>
+  <text x="407" y="788" text-anchor="middle" class="box-s">config: agent.endpoints</text>
+
+  <rect x="525" y="730" width="215" height="76" class="ext"/>
+  <text x="632" y="754" text-anchor="middle" class="box-t">오브젝트 스토리지</text>
+  <text x="632" y="772" text-anchor="middle" class="box-s">S3 · MinIO · 로컬/NAS 디렉토리</text>
+  <text x="632" y="788" text-anchor="middle" class="box-s">&lt;table&gt;__파일명.csv|json|jsonl</text>
+
+  <rect x="755" y="730" width="205" height="76" class="ext"/>
+  <text x="857" y="754" text-anchor="middle" class="box-t">PostgreSQL ↔ MariaDB</text>
+  <text x="857" y="772" text-anchor="middle" class="box-s">db.dialect 로 엔진 전환</text>
+  <text x="857" y="788" text-anchor="middle" class="box-s">업무 데이터 · 배치 적재 대상</text>
+
+  <!-- 범례 -->
+  <rect x="20" y="840" width="16" height="12" class="jun"/>
+  <text x="42" y="850" class="lbl">주니어 개발자 작성 영역 (비즈니스 로직)</text>
+  <rect x="300" y="840" width="16" height="12" class="bar"/>
+  <text x="322" y="850" class="lbl">자동 적용 공통기능</text>
+  <rect x="470" y="840" width="16" height="12" class="svc"/>
+  <text x="492" y="850" class="lbl">프레임워크 서비스 계층</text>
+  <rect x="650" y="840" width="16" height="12" class="ext"/>
+  <text x="672" y="850" class="lbl">외부 시스템</text>
+  <text x="20" y="880" class="lbl">배치 흐름: 스토리지 주기 확인(batch.poll_interval) → 신규 파일 판별(etag 이력) → 무검증 INSERT → 이력 기록 — 주니어 개발자는 config(batch.*)만 설정 · 배포: wheel → Nexus · 테스트: pytest(fakeredis+sqlite) + flake8</text>
+</svg>
