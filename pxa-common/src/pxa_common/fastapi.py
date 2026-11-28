@@ -1,7 +1,7 @@
 """FastAPI 파사드 (FastAPI/pydantic 직접 노출 금지).
 
 주니어 개발자는 ``fastapi`` / ``pydantic`` 을 직접 import 하지 않고
-``pxa_common.fastapi`` 만 사용한다. 내부 구현(FastAPI 0.133)이 바뀌어도
+``pxa_common.fastapi`` 만 사용한다. 내부 구현(FastAPI 0.128)이 바뀌어도
 사용자 코드는 그대로 둘 수 있다.
 
     from pxa_common.fastapi import APIRouter, Depends, BaseModel
