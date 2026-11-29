@@ -28,7 +28,7 @@ use_pxa_common(app)      # 인증 응답을 pxa-common 표준 포맷으로
 
 ## 환경
 
-- Python 3.13 / FastAPI 0.128
+- Python 3.13 / FastAPI 0.133 / Starlette 1.3.1
 - 라이선스: **Apache License 2.0**
 - 네 패키지 모두 공개 PyPI 에 게시되어 있습니다.
 

@@ -21,13 +21,14 @@ odbc = ["pyodbc>=5.0"]                    # ODBC 연결 (기본 connector)
 tibero = ["pyodbc>=5.0"]                  # Tibero (ODBC DSN 접속)
 mariadb = ["PyMySQL>=1.1"]                # connector="native" 로 쓸 때
 postgresql = ["psycopg[binary]>=3.1"]     # PostgreSQL 은 native 만 지원
-common = ["pxa-common>=0.1.1", "fastapi==0.128.*"]   # 통합 어댑터 사용 시
+common = ["pxa-common>=0.133.0", "fastapi==0.133.0", "starlette==1.3.1"]   # 통합 어댑터 사용 시
 dev = [
     "pytest>=8.0",
     "pyodbc>=5.0",
     "PyMySQL>=1.1",
-    "pxa-common>=0.1.1",       # 통합 어댑터 테스트용
-    "fastapi==0.128.*",
+    "pxa-common>=0.133.0",     # 통합 어댑터 테스트용
+    "fastapi==0.133.0",
+    "starlette==1.3.1",
     "httpx>=0.27",             # FastAPI TestClient 의존
 ]
 

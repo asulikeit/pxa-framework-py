@@ -31,3 +31,5 @@ config/config.yaml
 .vscode/
 .DS_Store
 Thumbs.db
+
+CLAUDE.md

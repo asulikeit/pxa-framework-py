@@ -13,7 +13,8 @@ license-files = ["LICENSE"]
 authors = [{ name = "Platform Team" }]
 # 다른 pxa 패키지에 의존하지 않는다 (단독 사용 가능)
 dependencies = [
-    "fastapi==0.128.*",
+    "fastapi==0.133.0",
+    "starlette==1.3.1",
     "redis>=5.0",
 ]
 
@@ -22,7 +23,7 @@ userdb = ["SQLAlchemy>=2.0,<2.1"]              # DB 사용자 저장소 사용 �
 postgresql = ["psycopg[binary]>=3.1"]          # 기본 사용자 DB 드라이버
 mariadb = ["PyMySQL>=1.1"]                     # dialect="mariadb" 로 교체 시
 odbc = ["pyodbc>=5.0"]                         # connector="odbc" 로 교체 시
-common = ["pxa-common>=0.1.1"]                 # pxa-common 통합 어댑터 사용 시
+common = ["pxa-common>=0.133.0"]                # pxa-common 통합 어댑터 사용 시
 dev = [
     "pytest>=8.0",
     "httpx>=0.27",
